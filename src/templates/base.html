@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="color-scheme" content="light">
+  <title>{{ title }} | AMMGROUP</title>
+  <meta name="description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AMMGROUP">
+  <meta property="og:locale" content="fr_CD">
+  <meta property="og:title" content="{{ title }} | AMMGROUP">
+  <meta property="og:description" content="{{ description }}">
+  {% if full_url %}<link rel="canonical" href="{{ full_url }}">
+  <meta property="og:url" content="{{ full_url }}">
+  <meta property="og:image" content="{{ config.site_url }}/assets/img/partage-social.jpg">
+  <meta name="twitter:card" content="summary_large_image">{% endif %}
+  <link rel="icon" type="image/png" href="/assets/img/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">{{ schema | safe }}</script>
+  <script src="/assets/main.js" defer></script>
+</head>
+<body data-page="{{ page }}">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header" id="haut">
+ <div class="container nav-inner">
+  <a class="brand" href="/" aria-label="AMMGROUP, accueil">
+   <img src="/assets/img/logo-symbole.webp" alt="" width="50" height="42">
+   <span class="brand-word"><strong>AMM<span>GROUP</span></strong><small>LA CHALEUR DE LA QUALITÉ</small></span>
+  </a>
+  <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="nav-principale" aria-label="Navigation principale">
+    <a href="/" class="{{ 'active' if page=='home' else '' }}">Accueil</a>
+    <a href="/le-groupe/" class="{{ 'active' if page=='about' else '' }}">Le groupe</a>
+    <a href="/notre-pdg/" class="{{ 'active' if page=='ceo' else '' }}">Notre PDG</a>
+    <a href="/nos-activites/" class="{{ 'active' if page=='branches' else '' }}">Nos activités</a>
+    <a href="/realisations/" class="{{ 'active' if page=='projects' else '' }}">Réalisations</a>
+    <a href="/engagements/" class="{{ 'active' if page=='impact' else '' }}">Engagements</a>
+    <a href="/partenariats/" class="{{ 'active' if page=='partners' else '' }}">Partenariats</a>
+    <a href="/contact/" class="nav-contact {{ 'active' if page=='contact' else '' }}">Nous contacter <span aria-hidden="true">↗</span></a>
+  </nav>
+ </div>
+</header>
+<main id="contenu">
+{% block main %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="container footer-grid">
+   <div>
+    <img class="footer-logo" src="/assets/img/logo-ammgroup.webp" alt="AMMGROUP — La chaleur de la qualité" loading="lazy" width="270" height="209">
+    <p>Solutions numériques, commercialisation de braise et engagements de proximité.</p>
+   </div>
+   <div><h3>Explorer</h3><a href="/le-groupe/">Le groupe</a><a href="/notre-pdg/">Notre PDG</a><a href="/nos-activites/">Nos activités</a><a href="/realisations/">Nos réalisations</a></div>
+   <div><h3>Découvrir</h3><a href="/engagements/">Nos engagements</a><a href="/realisations/#ecorose">EcoRose</a><a href="/realisations/#ecole">ÉCOLE</a><a href="/realisations/#le-monde-darielle">Le Monde d’Arielle</a><a href="/partenariats/">Nos partenariats</a><a href="{{ config.partner_wadoria_url }}" target="_blank" rel="noopener noreferrer external">Wadoria ↗</a><a href="/contact/">Contact</a></div>
+   <div><h3>AMMGROUP</h3><p>Fondée le 27 juillet 2026</p><p>Lubumbashi, RD Congo</p>{% if config.email %}<a href="mailto:{{ config.email }}">{{ config.email }}</a>{% endif %}{% if config.phone %}<a href="tel:{{ config.phone }}">{{ config.phone }}</a>{% endif %}
+   <div class="social-row">{% if config.facebook %}<a href="{{config.facebook}}" target="_blank" rel="noopener noreferrer">Facebook</a>{% endif %}{% if config.instagram %}<a href="{{config.instagram}}" target="_blank" rel="noopener noreferrer">Instagram</a>{% endif %}{% if config.linkedin %}<a href="{{config.linkedin}}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}</div></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 AMMGROUP. Tous droits réservés.</span><span>La chaleur de la qualité · <a href="#haut">Retour en haut ↑</a></span></div>
+</footer>
+<button id="back-to-top" class="back-top" aria-label="Retour en haut">↑</button>
+</body>
+</html>
